@@ -134,7 +134,7 @@ export default function About() {
                 transition={{ duration: 0.5, delay: 0.1 }}
                 style={{ fontSize: '16px', lineHeight: '1.8', marginBottom: '20px' }}
               >
-                I'm <strong>Utsav Kishore Ojha</strong>, a third-year B.Tech CSE student focused on building end-to-end software solutions using modern development practices and AI-assisted workflows. I work across the full stack, developing web applications using HTML, CSS, JavaScript, React.js, and backend technologies with API integration.
+                I'm <strong>Utsav Kishore Ojha</strong>, a B.Tech CSE student focused on building end-to-end software solutions using modern development practices and AI-assisted workflows. I work across the full stack, developing web applications using HTML, CSS, JavaScript, React.js, and backend technologies with API integration.
               </motion.p>
 
               <motion.p
