@@ -8,25 +8,25 @@ export default function Certifications() {
       icon: <GraduationCap size={36} />,
       title: "Web Development Fundamentals",
       org: "Educative",
-      pdf: "pdfs/educative web dev cer.pdf"
+      pdf: "/pdfs/educative web dev cer.pdf"
     },
     {
       icon: <Award size={36} />,
       title: "Technoverse 2026",
       org: "Cognizant",
-      pdf: "pdfs/participation-cert-ce43c780.pdf"
+      pdf: "/pdfs/participation-cert-ce43c780.pdf"
     },
     {
       icon: <ShieldCheck size={36} />,
       title: "Cyber Job Simulation",
       org: "Deloitte",
-      pdf: "pdfs/deloitte.pdf"
+      pdf: "/pdfs/deloitte.pdf"
     },
     {
       icon: <Cpu size={36} />,
       title: "Introduction to Artificial Intelligence",
       org: "Infosys Springboard",
-      pdf: "pdfs/47c74949-0926-40ce-95e2-c54beb7e2a95.pdf"
+      pdf: "/pdfs/47c74949-0926-40ce-95e2-c54beb7e2a95.pdf"
     }
   ];
 

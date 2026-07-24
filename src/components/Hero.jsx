@@ -76,7 +76,7 @@ export default function Hero() {
             </motion.a>
 
             <motion.a 
-              href="pdfs/resume_supreme.pdf" 
+              href="/pdfs/resume_supreme.pdf" 
               download 
               class="btn btn-secondary"
               whileHover={{ scale: 1.05 }}
@@ -119,7 +119,7 @@ export default function Hero() {
               }}
             />
             <img 
-              src="profilepic/profilepic.png" 
+              src="/profilepic/profilepic.png" 
               alt="Utsav Kishore Ojha - Profile" 
               class="profile-photo"
               style={{ position: 'relative', zIndex: 1 }}
