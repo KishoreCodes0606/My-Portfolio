@@ -90,6 +90,11 @@ const observer = new IntersectionObserver(function(entries) {
         if (entry.isIntersecting) {
             entry.target.style.opacity = '1';
             entry.target.style.transform = 'translateY(0)';
+            // Clear inline styles once animation is done so CSS hover transitions can take over
+            setTimeout(() => {
+                entry.target.style.transform = '';
+                entry.target.style.transition = '';
+            }, 600);
         }
     });
 }, observerOptions);
@@ -103,26 +108,68 @@ document.querySelectorAll('.skill-card, .project-card, .cert-card, .timeline-ite
 
 // ===== Contact Form Handler =====
 const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
 
 if (contactForm) {
-    contactForm.addEventListener('submit', function(e) {
+    contactForm.addEventListener('submit', async function(e) {
         e.preventDefault();
+        
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn.innerHTML;
         
         const formData = new FormData(this);
         const name = formData.get('name');
         const email = formData.get('email');
         const message = formData.get('message');
-        
-        // Create mailto link (client-side only)
-        const mailtoLink = `mailto:manishabanerjee980@gmail.com?subject=Message from ${encodeURIComponent(name)}&body=${encodeURIComponent(message)}%0A%0AFrom: ${encodeURIComponent(name)} (${encodeURIComponent(email)})`;
-        
-        window.location.href = mailtoLink;
-        
-        // Reset form
-        this.reset();
-        
-        // Show success message
-        alert('Thank you! I will get back to you soon.');
+
+        // Show loading state
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Sending...';
+        if (formStatus) {
+            formStatus.className = 'form-status';
+            formStatus.style.display = 'none';
+        }
+
+        try {
+            const response = await fetch('https://formsubmit.co/ajax/kishoreutsav04@gmail.com', {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    message: message,
+                    _subject: `New Portfolio Message from ${name}`,
+                    _template: 'table',
+                    _captcha: 'false'
+                })
+            });
+
+            if (response.ok) {
+                if (formStatus) {
+                    formStatus.className = 'form-status success';
+                    formStatus.innerHTML = '<i class="fas fa-check-circle"></i> Message sent successfully! I will get back to you soon.';
+                }
+                this.reset();
+            } else {
+                throw new Error('Server returned error response');
+            }
+        } catch (error) {
+            console.error('Submission error:', error);
+            // Fallback to mailto if network or fetch fails
+            const mailtoLink = `mailto:kishoreutsav04@gmail.com?subject=Message from ${encodeURIComponent(name)}&body=${encodeURIComponent(message)}%0A%0AFrom: ${encodeURIComponent(name)} (${encodeURIComponent(email)})`;
+            window.location.href = mailtoLink;
+            
+            if (formStatus) {
+                formStatus.className = 'form-status success';
+                formStatus.innerHTML = '<i class="fas fa-envelope"></i> Opening your email client to send message...';
+            }
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnText;
+        }
     });
 }
 
